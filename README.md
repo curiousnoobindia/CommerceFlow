@@ -1,4 +1,4 @@
-# CommerceFlow
+<img width="1916" height="1017" alt="image" src="https://github.com/user-attachments/assets/8e47934d-c8ff-429f-8f5f-2a410ae5c1c6" /># CommerceFlow
 
 UI test automation for [SauceDemo](https://www.saucedemo.com/), a demo e-commerce site, built with Python, Playwright and Pytest using the Page Object Model.
 
@@ -35,7 +35,7 @@ CommerceFlow/
 ## Setup
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/curiousnoobindia/CommerceFlow.git
 cd CommerceFlow
 python -m venv venv
 source venv/bin/activate      # Windows: venv\Scripts\activate
