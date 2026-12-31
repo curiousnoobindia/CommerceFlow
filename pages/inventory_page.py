@@ -11,6 +11,7 @@ class InventoryPage:
         self.product_price = page.locator(".inventory_item_price")
         self.product_image = page.locator("img.inventory_item_img")
         self.add_to_cart_button = page.locator("button.btn.btn_primary.btn_small.btn_inventory")
+        self.shopping_cart_btn = page.locator("a.shopping_cart_link")
 
     def get_product_card(self, product_name):
         return self.product_list.filter(has_text=product_name)

@@ -1,6 +1,8 @@
 import pytest
 from playwright.sync_api import Page, expect
+from pages import cart_page
 from pages.inventory_page import InventoryPage
+from pages.cart_page import CartPage
 
 def test_verify_inventory_visibility(logged_in_standard_user):
     inventory_page = InventoryPage(logged_in_standard_user)
@@ -61,4 +63,53 @@ def test_sort_high2low(logged_in_standard_user):
     inventory_page.sort_high2low()
     assert inventory_page.verify_sort_high2low() == True
 
+def test_add_to_cart(logged_in_standard_user):
+    inventory_page = InventoryPage(logged_in_standard_user)
+    cart_page = CartPage(logged_in_standard_user)
+    card = inventory_page.get_product_card("Sauce Labs Backpack")
+    add_button = card.locator("button.btn_inventory")
+    add_button.click()
+    expect(add_button).to_have_text("Remove")
+    expect(inventory_page.shopping_cart_btn).to_have_text("1")
+    cart_page.open()
+    expect(cart_page.cart_item).to_have_count(1)
+    
 
+def test_add_multiple_products(logged_in_standard_user):
+    inventory_page = InventoryPage(logged_in_standard_user)
+    cart_page = CartPage(logged_in_standard_user)
+    card1 = inventory_page.get_product_card("Sauce Labs Backpack")
+    card2 = inventory_page.get_product_card("Sauce Labs Bike Light")
+    add_button1 = card1.locator("button.btn_inventory")
+    add_button2 = card2.locator("button.btn_inventory")
+    add_button1.click()
+    add_button2.click()
+    cart_page.open()
+    expect(cart_page.cart_item).to_have_count(2)
+    expect(inventory_page.shopping_cart_btn).to_have_text("2")
+
+def test_remove_from_cart(logged_in_standard_user):
+    inventory_page = InventoryPage(logged_in_standard_user)
+    cart_page = CartPage(logged_in_standard_user)
+    card = inventory_page.get_product_card("Sauce Labs Backpack")
+    add_button = card.locator("button.btn_inventory")
+    add_button.click()
+    cart_page.open()
+    remove_button = cart_page.remove_button
+    remove_button.click()
+    expect(cart_page.cart_item).to_have_count(0)
+    
+
+def test_remove_1_from_multiple(logged_in_standard_user):
+    inventory_page = InventoryPage(logged_in_standard_user)
+    cart_page = CartPage(logged_in_standard_user)
+    card1 = inventory_page.get_product_card("Sauce Labs Backpack")
+    card2 = inventory_page.get_product_card("Sauce Labs Bike Light")
+    add_button1 = card1.locator("button.btn_inventory")
+    add_button2 = card2.locator("button.btn_inventory")
+    add_button1.click()
+    add_button2.click()
+    cart_page.open()
+    remove_button = cart_page.remove_button.nth(0)
+    remove_button.click()
+    expect(cart_page.cart_item).to_have_count(1)

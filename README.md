@@ -2,188 +2,92 @@
 
 **E-commerce UI Test Automation Framework**
 
-CommerceFlow is a Python-based UI test automation framework built using **Playwright and Pytest**, following the **Page Object Model (POM)** design pattern.
-
-The project focuses on automating and validating essential e-commerce workflows, including user authentication, inventory management, product sorting, and shopping cart operations.
-
-The objective is to build a maintainable, reusable, and scalable automation framework that follows industry-standard testing practices.
+CommerceFlow is a Python UI test automation framework built with **Playwright and Pytest**, following the **Page Object Model (POM)** design pattern. It tests login, inventory, sorting, cart and checkout on [SauceDemo](https://www.saucedemo.com/), with the aim of keeping tests maintainable and reusable.
 
 ## Tech Stack
 
 - **Language:** Python
-- **Automation:** Playwright
-- **Test Framework:** Pytest
-- **Design Pattern:** Page Object Model (POM)
-- **Version Control:** Git and GitHub
-- **IDE:** Visual Studio Code
-
-## Application Under Test
-
-[SauceDemo](https://www.saucedemo.com/)
-
-CommerceFlow uses SauceDemo as its application under test.
+- **Automation:** Playwright (sync API)
+- **Test Framework:** Pytest with pytest-playwright
+- **Design Pattern:** Page Object Model
 
 ## Project Structure
 
 ```text
 CommerceFlow/
-│
 ├── pages/
 │   ├── login_page.py
-│   └── inventory_page.py
-│
+│   ├── inventory_page.py
+│   ├── cart_page.py
+│   └── checkout_page.py
 ├── tests/
 │   ├── test_login.py
-│   └── test_inventory.py
-│
+│   ├── test_inventory.py
+│   ├── test_cart.py
+│   └── test_checkout.py
 ├── conftest.py
 ├── pytest.ini
 ├── requirements.txt
 └── README.md
 ```
 
-## Implemented Features
+- **pages/** holds locators and reusable page actions.
+- **tests/** holds the test scenarios.
+- **conftest.py** holds shared fixtures, such as login.
 
-### 1. Authentication Testing
-- Valid user login.
-- Invalid password validation.
-- Empty credentials validation.
-- Login error message verification.
+## Test Coverage
 
-### 2. Inventory Testing
-- Inventory page visibility verification.
-- Product count validation.
-- Product information verification.
-- Product price verification.
-- Add-to-cart button visibility verification.
+### Authentication
+- Valid login
+- Error messages for a wrong password and empty credentials
 
-### 3. Product Sorting
-- Alphabetical sorting (A–Z).
-- Reverse alphabetical sorting (Z–A).
-- Price sorting (Low to High).
-- Price sorting (High to Low).
-- Actual UI order validation against expected sorting order.
+### Inventory
+- Product list, product count and "Add to cart" buttons
+- Name, description and price of all six products
 
-## Test Architecture
+### Product Sorting
+- Name: A–Z and Z–A
+- Price: low to high and high to low
 
-The framework follows the Page Object Model design pattern.
+### Shopping Cart
+- Cart page loads
+- Adding one or more products
+- Removing products
 
-- **Pages:** Contains page classes, locators, and reusable page interaction and verification methods.
-- **Tests:** Contains test cases that validate application behaviour.
-- **conftest.py:** Contains shared Pytest fixtures and test setup.
-- **pytest.ini:** Contains Pytest configuration.
+### Checkout
+- Customer information form and buttons
+- Submitting with missing details
+- Products shown on the order overview
 
-## Installation and Setup
-
-### Prerequisites
-
-- Python 3.x
-- Git
-- Playwright
-- Pytest
-
-### 1. Clone the repository
+## Setup
 
 ```bash
 git clone https://github.com/curiousnoobindia/CommerceFlow.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
 cd CommerceFlow
-```
-
-### 3. Create a virtual environment
-
-```bash
 python -m venv venv
-```
-
-### 4. Activate the virtual environment
-
-**Linux / Kali Linux:**
-
-```bash
-source venv/bin/activate
-```
-
-**Windows:**
-
-```bash
-venv\Scripts\activate
-```
-
-### 5. Install dependencies
-
-```bash
+source venv/bin/activate      # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+playwright install chromium
 ```
 
-### 6. Install Playwright browsers
-
-```bash
-playwright install
-```
-
-On Linux, you may also need:
-
-```bash
-playwright install-deps
-```
+On Linux, you may also need `playwright install-deps`.
 
 ## Running Tests
 
-Run the complete test suite:
-
 ```bash
-pytest
+pytest                              # all tests
+pytest -v -s                        # detailed output
+pytest tests/test_login.py -v       # one module
+pytest --headed                     # watch in a browser
 ```
 
-Run tests with console output:
+The tests need an internet connection because they run against the live site.
 
-```bash
-pytest -v -s
-```
+## Planned
 
-Run a specific test module:
+- End-to-end purchase through the UI
+- Order total and tax validation
+- GitHub Actions for continuous integration
+- Test reports, screenshots and traces
 
-```bash
-pytest tests/test_login.py -v
-```
-
-```bash
-pytest tests/test_inventory.py -v
-```
-
-## Planned Features
-
-The following features are planned for future development:
-
-- Shopping cart functionality.
-- Add and remove product validation.
-- Cart item count verification.
-- Cart product details validation.
-- Checkout workflow automation.
-- End-to-end purchase scenarios.
-- GitHub Actions integration for Continuous Integration (CI).
-- Test reporting and execution improvements.
-
-## Project Goals
-
-CommerceFlow is being developed to demonstrate practical skills in:
-
-- Python programming.
-- Web UI automation using Playwright.
-- Pytest test design and execution.
-- Page Object Model architecture.
-- Test assertions and validation.
-- Reusable test components and fixtures.
-- Git version control.
-- Continuous Integration.
-
----
-
-**Project Status:** Under Development
-
-**Repository:** [GitHub - CommerceFlow](https://github.com/curiousnoobindia/CommerceFlow)
+**Project status:** under development
