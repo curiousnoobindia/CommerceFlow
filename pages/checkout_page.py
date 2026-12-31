@@ -12,7 +12,7 @@ class CheckoutPage:
         self.postal_code_input = page.locator("#postal-code")
         self.continue_button = page.locator("input.btn_primary.cart_button")
         self.cancel_button = page.locator("button.cart_cancel_link")
-        self.error_message = page.locator('[data-test="error-button"]')
+        self.error_message = page.locator(".error-message-container")
 
     def open(self):
         self.page.goto("https://www.saucedemo.com/checkout-step-one.html")

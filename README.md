@@ -58,6 +58,7 @@ CommerceFlow/
 - Customer information form and buttons
 - Submitting with missing details
 - Products shown on the order overview
+- Order completion
 
 ## Setup
 

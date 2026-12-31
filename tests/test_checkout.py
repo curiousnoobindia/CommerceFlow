@@ -111,4 +111,4 @@ def test_successful_checkout(logged_in_standard_user):
     add_button.click()
     checkout_overview_page.open()
     checkout_overview_page.finish_button.click()
-    expect(checkout_overview_page.page.locator(".complete-header")).to_have_text("THANK YOU FOR YOUR ORDER")
+    expect(checkout_overview_page.page.locator(".complete-header")).to_have_text("Thank you for your order!")
